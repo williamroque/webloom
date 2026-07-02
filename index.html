@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="stylesheet" href="/src/styles.css" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>WebLoom</title>
+        <script type="module" src="/src/main.ts" defer></script>
+    </head>
+    <body>
+        <div data-tauri-drag-region class="drag-region"></div>
+        <main class="container" id="main-container">
+            <button id="open-btn" class="open-btn">Open HTML File</button>
+            <p class="hint">or press Cmd+O</p>
+        </main>
+        <iframe id="viewer" sandbox="allow-scripts" class="hidden"></iframe>
+    </body>
+</html>

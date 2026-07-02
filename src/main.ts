@@ -1,14 +1,13 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { open } from "@tauri-apps/plugin-dialog";
-import { readTextFile } from "@tauri-apps/plugin-fs";
 
 let iframeEl: HTMLIFrameElement;
 let containerEl: HTMLElement;
 
 async function loadFile(filePath: string) {
     try {
-        const htmlContent = await readTextFile(filePath);
+        const htmlContent = await invoke<string>("read_html_file", { path: filePath });
         iframeEl.srcdoc = htmlContent;
         iframeEl.classList.remove("hidden");
         containerEl.classList.add("hidden");
@@ -47,12 +46,12 @@ window.addEventListener("DOMContentLoaded", async () => {
         }
     });
 
+    await listen<string>("open-file", (event) => {
+        loadFile(event.payload);
+    });
+
     const openedPath = await invoke<string | null>("get_opened_file");
     if (openedPath) {
         await loadFile(openedPath);
     }
-
-    await listen<string>("open-file", (event) => {
-        loadFile(event.payload);
-    });
 });

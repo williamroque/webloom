@@ -8,6 +8,11 @@ fn get_opened_file(state: tauri::State<OpenedFile>) -> Option<String> {
     state.0.lock().unwrap().clone()
 }
 
+#[tauri::command]
+fn read_html_file(path: String) -> Result<String, String> {
+    std::fs::read_to_string(path).map_err(|e| e.to_string())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let opened_file = OpenedFile(Mutex::new(None));
@@ -31,7 +36,7 @@ pub fn run() {
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![get_opened_file])
+        .invoke_handler(tauri::generate_handler![get_opened_file, read_html_file])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")
         .run(|app_handle, event| {
